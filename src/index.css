@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 225 40% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 225 40% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 40% 10%;
+    --primary: 230 75% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 15% 93%;
+    --secondary-foreground: 225 30% 15%;
+    --muted: 225 15% 94%;
+    --muted-foreground: 215 15% 45%;
+    --accent: 185 75% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 15% 88%;
+    --input: 225 15% 88%;
+    --ring: 230 75% 52%;
+    --radius: 0.75rem;
+    --sidebar-background: 225 15% 96%;
+    --sidebar-foreground: 225 20% 30%;
+    --sidebar-primary: 230 75% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 15% 92%;
+    --sidebar-accent-foreground: 225 20% 20%;
+    --sidebar-border: 225 15% 90%;
+    --sidebar-ring: 230 75% 52%;
+  }
+
+  .dark {
+    --background: 225 30% 6%;
+    --foreground: 210 40% 96%;
+    --card: 225 25% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 225 25% 12%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 230 75% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 20% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 225 20% 14%;
+    --muted-foreground: 215 15% 55%;
+    --accent: 185 80% 50%;
+    --accent-foreground: 225 30% 6%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 15% 18%;
+    --input: 225 15% 18%;
+    --ring: 230 75% 58%;
+    --sidebar-background: 225 30% 8%;
+    --sidebar-foreground: 210 30% 85%;
+    --sidebar-primary: 230 75% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 20% 14%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 225 15% 16%;
+    --sidebar-ring: 230 75% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl border border-border/50 rounded-2xl;
+    background: hsl(var(--card) / 0.6);
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl border-b border-border/50;
+    background: hsl(var(--card) / 0.8);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+
+  .gradient-text-hero {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 50%, hsl(var(--accent)) 100%);
+  }
+
+  .btn-glow {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.4);
+    transition: all 0.3s ease;
+    border: none !important;
+  }
+  .btn-glow:hover {
+    box-shadow: 0 6px 30px hsl(var(--primary) / 0.6);
+    transform: translateY(-1px);
+  }
+  .btn-glow:active {
+    transform: translateY(0px);
+  }
+
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+  .card-hover:hover {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.12);
+    border-color: hsl(var(--primary) / 0.3);
+    transform: translateY(-2px);
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(circle at 1px 1px, hsl(var(--primary) / 0.08) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.08) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  .stat-card {
+    @apply glass p-6 card-hover;
+  }
+
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground transition-colors text-sm;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.2); }
+  50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.4); }
+}
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
